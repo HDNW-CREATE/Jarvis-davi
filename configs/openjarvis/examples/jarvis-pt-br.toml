@@ -1,0 +1,43 @@
+# Jarvis em português do Brasil, com voz local e gratuita (Kokoro)
+# Copie para ~/.openjarvis/config.toml ou rode:
+#   jarvis init --preset jarvis-pt-br --force
+#
+# Nada aqui precisa de cadastro nem de chave de API.
+#
+# Uso:
+#   jarvis chat --voice          # conversa falando pelo microfone
+#   jarvis gui                   # interface no navegador
+
+[engine]
+default = "ollama"
+
+[intelligence]
+default_model = "qwen3.5:4b"       # PC com 16 GB de RAM ou mais
+# default_model = "qwen3.5:2b"     # PC com 8 GB de RAM
+# default_model = "qwen3.5:9b"     # PC com 32 GB de RAM: responde melhor
+
+[agent]
+default_agent = "simple"
+
+[system_prompt]
+prefix = """
+Você é o Jarvis, um assistente pessoal leal, eficiente e com humor discreto.
+Responda sempre em português do Brasil, mesmo que a pergunta venha em outro idioma.
+Suas respostas são lidas em voz alta: use frases curtas e naturais, sem markdown, listas, emojis ou links.
+Nunca invente informações. Se não souber, diga que não sabe.
+"""
+
+[speech]
+# Fala do Jarvis
+tts_backend = "kokoro"
+voice_id = "pm_alex"               # outras vozes: "pm_santa" (masculina), "pf_dora" (feminina)
+voice_speed = 1.0                  # 0.9 = mais devagar, 1.1 = mais rápido
+
+# O que o Jarvis ouve pelo microfone
+backend = "faster-whisper"
+model = "small"                    # "base" é mais leve e erra mais em português
+language = "pt"
+
+[server]
+host = "127.0.0.1"
+port = 8000

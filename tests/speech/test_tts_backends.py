@@ -185,6 +185,15 @@ def test_kokoro_available_voices_includes_mandarin_and_english():
         assert v in voices, f"Existing voice {v} dropped from catalog"
 
 
+def test_kokoro_available_voices_includes_brazilian_portuguese():
+    from openjarvis.speech.kokoro_tts import KokoroTTSBackend
+
+    voices = KokoroTTSBackend().available_voices()
+    for v in ("pf_dora", "pm_alex", "pm_santa"):
+        assert v in voices, f"Portuguese voice {v} missing from catalog"
+        assert KokoroTTSBackend._lang_for_voice(v) == "p"
+
+
 def test_kokoro_missing_chinese_deps_gives_actionable_error(monkeypatch):
     """When Mandarin G2P deps are missing, the user must see an install hint
     pointing at ``misaki[zh]`` rather than a raw ``ordered_set`` ImportError."""
